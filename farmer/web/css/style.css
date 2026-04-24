@@ -1,0 +1,277 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #f0f4f0;
+    color: #333;
+}
+
+/* ── AUTH PAGES ── */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1b5e20, #4caf50);
+}
+
+.auth-card {
+    background: #fff;
+    padding: 40px 35px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.logo {
+    font-size: 52px;
+    margin-bottom: 10px;
+}
+
+.auth-card h1 {
+    color: #2e7d32;
+    font-size: 26px;
+    margin-bottom: 4px;
+}
+
+.subtitle {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #4caf50;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 13px;
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background: #1b5e20;
+}
+
+.switch-link {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #666;
+}
+
+.switch-link a {
+    color: #2e7d32;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.error-msg {
+    color: #e53935;
+    font-size: 13px;
+    margin-bottom: 8px;
+    min-height: 18px;
+}
+
+/* ── NAVBAR ── */
+.navbar {
+    background: #2e7d32;
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.nav-brand {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+}
+
+.btn-logout {
+    background: #fff;
+    color: #2e7d32;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-logout:hover {
+    background: #e8f5e9;
+}
+
+/* ── HOME PAGE ── */
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.search-section {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.search-box {
+    display: flex;
+    flex: 1;
+    min-width: 260px;
+    gap: 8px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 11px 16px;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.search-box input:focus {
+    border-color: #4caf50;
+}
+
+.btn-search {
+    padding: 11px 20px;
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-search:hover {
+    background: #1b5e20;
+}
+
+.status-msg {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+/* ── PRICE CARDS ── */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+}
+
+.price-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    border-left: 5px solid #4caf50;
+    transition: transform 0.2s;
+}
+
+.price-card:hover {
+    transform: translateY(-3px);
+}
+
+.price-card h3 {
+    color: #2e7d32;
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.price-card .variety {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.price-card .mandi-name {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    background: #f1f8e9;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+}
+
+.price-item {
+    text-align: center;
+}
+
+.price-item .label {
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+}
+
+.price-item .value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2e7d32;
+}
+
+.price-card .date {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 6px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+    .search-section {
+        flex-direction: column;
+    }
+
+    .auth-card {
+        margin: 20px;
+        padding: 30px 20px;
+    }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>Crop Mart - Prices</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">🌾 Crop Mart</div>
+        <div class="nav-right">
+            <span id="welcomeUser"></span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- Page Tabs -->
+        <div class="page-tabs">
+            <button class="page-tab active" onclick="showPage('pricesPage', this)">🌾 Prices</button>
+            <button class="page-tab" onclick="showPage('favouritesPage', this)">⭐ Favourites</button>
+            <button class="page-tab" onclick="showPage('historyPage', this)">📅 Price History</button>
+        </div>
+
+        <!-- ── PRICES PAGE ── -->
+        <div id="pricesPage" class="page-section active">
+            <div class="step-label">Step 1: Search by District</div>
+            <div class="search-box" style="margin-bottom:16px">
+                <input type="text" id="districtInput" placeholder="🔍 Enter District (e.g. Delhi)">
+                <button class="btn-mic" onclick="startMic('districtInput', searchByDistrict)" title="Speak District">🎤</button>
+                <button class="btn-search" onclick="searchByDistrict()">Search</button>
+            </div>
+
+            <div class="step-label">Step 2: Filter by Crop Name</div>
+            <div class="search-box" style="margin-bottom:20px">
+                <input type="text" id="cropInput" placeholder="🌽 Filter Crop (e.g. Tomato)">
+                <button class="btn-mic" onclick="startMic('cropInput', searchByCrop)" title="Speak Crop">🎤</button>
+                <button class="btn-search" onclick="searchByCrop()">Filter</button>
+            </div>
+
+            <p id="statusMsg" class="status-msg"></p>
+            <div id="priceCards" class="cards-grid"></div>
+        </div>
+
+        <!-- ── FAVOURITES PAGE ── -->
+        <div id="favouritesPage" class="page-section">
+            <div class="fav-header">
+                <h2 class="section-heading">⭐ Favourite Crops</h2>
+                <p style="color:#888;font-size:13px">Click ⭐ on any price card to save it here</p>
+            </div>
+            <div id="favCards" class="cards-grid">
+                <p style="color:#888">No favourites yet. Search prices and click ⭐ to add.</p>
+            </div>
+        </div>
+
+        <!-- ── PRICE HISTORY PAGE ── -->
+        <div id="historyPage" class="page-section">
+            <h2 class="section-heading">📅 Price History</h2>
+
+            <div class="search-box" style="margin-bottom:20px">
+                <input type="text" id="historyCropInput" placeholder="🌽 Enter Crop Name (e.g. Tomato)">
+                <button class="btn-search" onclick="loadPriceHistory()">View History</button>
+            </div>
+
+            <div id="historyStatus" class="status-msg"></div>
+
+            <!-- Chart -->
+            <div id="chartContainer" style="display:none;background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,0.08);margin-bottom:24px">
+                <canvas id="priceChart" height="100"></canvas>
+            </div>
+
+            <!-- History Table -->
+            <div id="historyTable"></div>
+        </div>
+
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

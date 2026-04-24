@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Crop Mart - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="logo">🌾</div>
+            <h1>Crop Mart</h1>
+            <p class="subtitle">Real-Time Crop Prices</p>
+
+            <form id="loginForm" autocomplete="off">
+                <div class="form-group">
+                    <input type="tel" id="phone" placeholder="Phone Number" required autocomplete="off">
+                </div>
+                <div class="pwd-group">
+                    <input type="password" id="password" placeholder="Password" required autocomplete="new-password">
+                    <span class="eye-icon" onclick="togglePwd('password', this)">👁️</span>
+                </div>
+                <p id="loginError" class="error-msg"></p>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+
+            <p class="switch-link">Don't have an account? <a href="register.html">Register</a></p>
+        </div>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

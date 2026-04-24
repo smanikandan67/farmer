@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisan Mandi - Prices</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">🌾 Kisan Mandi</div>
+        <div class="nav-right">
+            <span id="welcomeUser"></span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="districtInput" placeholder="🔍 Search by District (e.g. Delhi)">
+                <button class="btn-search" onclick="searchByDistrict()">Search</button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="cropInput" placeholder="🌽 Search by Crop Name (e.g. Tomato)">
+                <button class="btn-search" onclick="searchByCrop()">Find</button>
+            </div>
+        </div>
+
+        <!-- Status -->
+        <p id="statusMsg" class="status-msg"></p>
+
+        <!-- Price Cards -->
+        <div id="priceCards" class="cards-grid"></div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

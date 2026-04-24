@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>Crop Mart - Admin Login</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="icon">⚙️</div>
+            <h1>Admin Panel</h1>
+            <p>Crop Mart Management</p>
+
+            <div id="loginError" class="error"></div>
+
+            <input type="text" id="username" placeholder="Username" autocomplete="off">
+            <div class="pwd-group" style="position:relative;margin-bottom:14px">
+                <input type="password" id="password" placeholder="Password" autocomplete="new-password" style="width:100%;padding:12px 40px 12px 14px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;outline:none">
+                <span class="eye-icon" onclick="togglePwd('password', this)">👁️</span>
+            </div>
+            <button class="btn-login" onclick="doLogin()">Login</button>
+
+            <div class="back-link">
+                <a href="../index.html">← Back to Farmer Login</a>
+            </div>
+        </div>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

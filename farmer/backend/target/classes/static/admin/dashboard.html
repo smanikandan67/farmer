@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <title>Crop Mart - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">⚙️ Crop Mart Admin</div>
+        <div class="nav-right">
+            <span>👤 Admin</span>
+            <button onclick="adminLogout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="page">
+
+        <!-- Stats -->
+        <div class="stats-row">
+            <div class="stat">🏪 <b id="totalMandis">0</b> Mandis</div>
+            <div class="stat">🌾 <b id="totalPrices">0</b> Prices</div>
+            <div class="stat">📅 <b id="todayDate"></b></div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('t1', this)">🏪 Add Mandi</button>
+            <button class="tab" onclick="showTab('t2', this)">💰 Add Crop Price</button>
+            <button class="tab" onclick="showTab('t3', this)">📋 View Prices</button>
+        </div>
+
+        <!-- TAB 1: ADD MANDI -->
+        <div id="t1" class="tab-panel active">
+            <h2>🏪 Add New Mandi</h2>
+            <div class="block">
+                <div class="field">
+                    <label>Mandi Name *</label>
+                    <input type="text" id="mandiName" placeholder="e.g. Azadpur Mandi">
+                </div>
+                <div class="field">
+                    <label>District *</label>
+                    <input type="text" id="mandiDistrict" placeholder="e.g. Delhi">
+                </div>
+                <div class="field">
+                    <label>State *</label>
+                    <input type="text" id="mandiState" placeholder="e.g. Delhi">
+                </div>
+                <div class="field">
+                    <label>Latitude (optional)</label>
+                    <input type="number" id="mandiLat" placeholder="e.g. 28.7041" step="any">
+                </div>
+                <div class="field">
+                    <label>Longitude (optional)</label>
+                    <input type="number" id="mandiLng" placeholder="e.g. 77.1025" step="any">
+                </div>
+                <div class="btn-row">
+                    <button class="btn-green" onclick="addMandi()">➕ Add Mandi</button>
+                    <button class="btn-grey" onclick="clearMandi()">🔄 Clear</button>
+                </div>
+                <div id="mandiMsg" class="msg"></div>
+            </div>
+
+            <p class="mini-title">📋 Existing Mandis</p>
+            <div id="mandiList"></div>
+        </div>
+
+        <!-- TAB 2: ADD CROP PRICE -->
+        <div id="t2" class="tab-panel">
+            <h2>💰 Add Crop Price</h2>
+            <div class="block">
+                <div class="field">
+                    <label>Select Mandi *</label>
+                    <select id="mandiSelect">
+                        <option value="">-- Select Mandi --</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Crop Name *</label>
+                    <input type="text" id="cropName" placeholder="e.g. Tomato" list="cropList">
+                    <datalist id="cropList">
+                        <option value="Tomato">
+                        <option value="Onion">
+                        <option value="Potato">
+                        <option value="Rice">
+                        <option value="Wheat">
+                        <option value="Maize">
+                        <option value="Brinjal">
+                        <option value="Cabbage">
+                        <option value="Carrot">
+                        <option value="Garlic">
+                    </datalist>
+                </div>
+                <div class="field">
+                    <label>Variety (optional)</label>
+                    <input type="text" id="variety" placeholder="e.g. Local, Hybrid">
+                </div>
+                <div class="field">
+                    <label>Min Price (₹) *</label>
+                    <input type="number" id="minPrice" placeholder="e.g. 800" min="0">
+                </div>
+                <div class="field">
+                    <label>Max Price (₹) *</label>
+                    <input type="number" id="maxPrice" placeholder="e.g. 1200" min="0">
+                </div>
+                <div class="field">
+                    <label>Modal Price (₹) *</label>
+                    <input type="number" id="modalPrice" placeholder="e.g. 1000" min="0">
+                </div>
+                <div class="field">
+                    <label>Price Date *</label>
+                    <input type="date" id="priceDate">
+                </div>
+                <div class="btn-row">
+                    <button class="btn-green" onclick="addPrice()">➕ Add Price</button>
+                    <button class="btn-grey" onclick="clearPrice()">🔄 Clear</button>
+                </div>
+                <div id="priceMsg" class="msg"></div>
+            </div>
+        </div>
+
+        <!-- TAB 3: VIEW PRICES -->
+        <div id="t3" class="tab-panel">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+                <h2 style="border:none;margin:0;padding:0">📋 All Crop Prices</h2>
+                <div style="display:flex;gap:10px">
+                    <input type="text" id="filterInput" placeholder="🔍 Filter crop / district"
+                        oninput="filterTable()"
+                        style="padding:9px 14px;border:1.5px solid #ccc;border-radius:8px;font-size:14px;outline:none">
+                    <button class="btn-green" onclick="loadAllPrices()">🔄 Refresh</button>
+                </div>
+            </div>
+            <div id="priceTable"></div>
+        </div>
+
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
